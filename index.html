@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Bachhu 💛</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  height: 100vh;
+  background: linear-gradient(
+    to right,
+    #FFD700 0%,
+    #FFD700 50%,
+    #FFB6C1 50%,
+    #FFB6C1 100%
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  width: 90%;
+  max-width: 420px;
+}
+
+.box {
+  background: #b11226;
+  color: pink;
+  padding: 20px;
+  border-radius: 18px;
+  font-size: 20px;
+  line-height: 1.4;
+  min-height: 120px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #ffd1dc;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.emoji {
+  position: absolute;
+  font-size: 26px;
+  animation: hang 2s ease-in-out infinite alternate;
+}
+
+@keyframes hang {
+  from { transform: translateY(0); }
+  to { transform: translateY(10px); }
+}
+
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: burst 2s ease-out forwards;
+}
+
+@keyframes burst {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: translateY(-120px) scale(1.8); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div id="box" class="box"></div>
+  <button id="btn" style="display:none;"></button>
+</div>
+
+<script>
+const box = document.getElementById("box");
+const btn = document.getElementById("btn");
+
+function typeText(text, speed, callback) {
+  box.innerHTML = "";
+  let i = 0;
+  const interval = setInterval(() => {
+    box.innerHTML += text.charAt(i);
+    i++;
+    if (i >= text.length) {
+      clearInterval(interval);
+      if (callback) callback();
+    }
+  }, speed);
+}
+
+function spawnEmojis(symbol, count) {
+  for (let i = 0; i < count; i++) {
+    const e = document.createElement("div");
+    e.className = "emoji";
+    e.innerText = symbol;
+    e.style.left = Math.random() * 90 + "%";
+    e.style.top = Math.random() * 70 + "%";
+    document.body.appendChild(e);
+  }
+}
+
+function clearEmojis() {
+  document.querySelectorAll(".emoji").forEach(e => e.remove());
+}
+
+function heartBurst() {
+  for (let i = 0; i < 20; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = "💞";
+    h.style.left = Math.random() * 100 + "%";
+    h.style.top = "60%";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 2000);
+  }
+}
+
+/* STEP 1 */
+spawnEmojis("😭", 10);
+typeText(
+"I AM SOOORRRYYYYYYYYY BAAACHHHUUUUU SO SOO SOOOO SORRRYYYYYYYYYYYYYYYYY SWEEETHEARRTTT",
+80,
+() => {
+  setTimeout(() => {
+    btn.style.display = "inline-block";
+    btn.innerText = "NEXT pleasee";
+  }, 5000);
+});
+
+btn.onclick = () => {
+  clearEmojis();
+  btn.style.display = "none";
+
+  /* STEP 2 */
+  spawnEmojis("🙏", 10);
+  typeText(
+"SOORRRYYY NAA JANNUUUU MEENEE SAACHHH MAIN AAPSE BAAT KARNE KE LIYEEE HII USS SE USKA PHONE MANGA AUR JYADA KUCH NHI BAAT KII SACHH MAIN NAA AAP ESAA MAT KAROO NAA JAANNUUUU AAPSEE BAAT KARNEE KA BOHAT MAAN HAI NA MERI JAANEMAN PLEASEEE NAA BABBUUUUUU SACHH MAIN AGLI BAAR SE NHI HOGAAA SACHII 🙇",
+80,
+() => {
+  setTimeout(() => {
+    btn.style.display = "inline-block";
+    btn.innerText = "Please wait babbyyy";
+  }, 10000);
+});
+};
+
+btn.addEventListener("click", step3, { once: true });
+
+function step3() {
+  clearEmojis();
+  btn.style.display = "none";
+
+  typeText(
+"MAAFF KARDOO NAA MALKINN JIII PLEASEEEEEEEE 🙏 AAPSEE AGAR ACHE SE BAAR NHI HUII NA TO MERA MOOD BOHAT DOWN HO JATA HAII AUR YE AAP ESE REPLY KARTE HO NA VO BHII , PLEASEEE BABBYYYYY MAAFF KARDOOO NA AGLII BAAR SE NHI HOGA NA ESAA😭🙏",
+80,
+() => {
+  setTimeout(() => {
+    btn.style.display = "inline-block";
+    btn.innerText = "MAAF KIYAAA JAYEE FIR!!!";
+  }, 10000);
+});
+}
+
+btn.addEventListener("click", step4, { once: true });
+
+function step4() {
+  btn.style.display = "none";
+  typeText(
+"TO BAABBYYY AAPNEE MUJJHEE MAAF KIYYAAAAA NAA MUJHEEE PATA THAAA I LOVEEEEEEEEEEEEEEEEEEE YOUUUUUUUUUUUUUU MWAAAAHH MWAAAHH MWAAH MWAAAH MWAAAH 💞💞💗💗💗",
+80,
+() => {
+  setTimeout(heartBurst, 3000);
+});
+}
+</script>
+
+</body>
+</html>
